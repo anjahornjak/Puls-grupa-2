@@ -1,7 +1,6 @@
-const lista = document.querySelector("#lista-treninga")
+const lista = document.querySelector("#lista-treninga");
 const brojac = document.querySelector("#brojac");
-
-console.log(lista);
+const pretraga = document.querySelector("#pretraga");
 
 function prikaziTreninge(niz) {
     lista.innerHTML = "";
@@ -28,3 +27,16 @@ function prikaziTreninge(niz) {
 }
 
 prikaziTreninge(treninzi);
+
+pretraga.addEventListener("input", () => {
+    const tekst = pretraga.value;
+    const rezultat = [];
+
+    treninzi.forEach((t) => {
+        if (t.naziv.indexOf(tekst) !== -1) {
+            rezultat.push(t);
+        }
+    });
+
+    prikaziTreninge(rezultat);
+});
