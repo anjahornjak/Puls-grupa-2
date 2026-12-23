@@ -1,6 +1,5 @@
 const lista = document.querySelector("#lista-treninga");
 const brojac = document.querySelector("#brojac");
-const pretraga = document.querySelector("#pretraga");
 
 function prikaziTreninge(niz) {
     lista.innerHTML = "";
@@ -28,15 +27,33 @@ function prikaziTreninge(niz) {
 
 prikaziTreninge(treninzi);
 
+const dugmad = document.querySelectorAll("#filter button"); 
+
+console.log(dugmad);
+
+dugmad.forEach((dugme) => {
+  dugme.addEventListener("click", () => {
+    dugmad.forEach((d) => d.classList.remove("aktivan"));
+    dugme.classList.add("aktivan")
+
+    const kategorija = dugme.dataset.kategorija;
+
+    if(kategorija === "sve") {
+      prikaziTreninge(treninzi);
+    } else {
+      const izabrani = treninzi.filter((t) => t.kategorija === kategorija);
+      prikaziTreninge(izabrani);
+    }
+  })
+})
+
+const pretraga = document.querySelector("#pretraga");
+
 pretraga.addEventListener("input", () => {
-    const tekst = pretraga.value;
-    const rezultat = [];
-
-    treninzi.forEach((t) => {
-        if (t.naziv.indexOf(tekst) !== -1) {
-            rezultat.push(t);
-        }
-    });
-
-    prikaziTreninge(rezultat);
-});
+  const tekst = pretraga.value.toLowerCase();
+  const pronadjeni = treninzi.filter((t) => 
+  t.naziv.toLowerCase().includes(tekst) || 
+  t.trener.toLowerCase().includes(tekst)
+  );
+  prikaziTreninge(pronadjeni);
+})
